@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matterhorn Real Estate | Multifamily Mortgage Advisory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fontsource.org/inter/400.css" rel="stylesheet">
+    <link href="https://fontsource.org/inter/600.css" rel="stylesheet">
+    <link href="https://fontsource.org/inter/700.css" rel="stylesheet">
+    <link href="https://fontsource.org/playfair-display/700.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0F172A',
+                            900: '#020617',
+                        },
+                        gold: {
+                            400: '#D97706',
+                            500: '#B45309',
+                            600: '#92400E',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+        .modal { transition: opacity 0.3s ease-in-out; }
+        .modal.hidden { opacity: 0; pointer-events: none; }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-navy-900 text-white sticky top-0 z-50 shadow-lg border-b border-gold-500/30">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wide flex items-center gap-2">
+                <span class="text-gold-400">MATTERHORN</span> REAL ESTATE
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center font-medium text-sm">
+                <a href="#about" class="hover:text-gold-400 transition-colors">About</a>
+                <a href="#services" class="hover:text-gold-400 transition-colors">Services</a>
+                <a href="#portfolio" class="hover:text-gold-400 transition-colors">Portfolio</a>
+                <a href="#workshop" class="hover:text-gold-400 transition-colors">Workshop</a>
+                <a href="#contact" class="bg-gold-500 hover:bg-gold-600 text-white px-5 py-2 rounded transition-colors">Get Financing</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-t border-slate-700">
+            <a href="#about" class="block px-6 py-3 hover:bg-slate-700">About</a>
+            <a href="#services" class="block px-6 py-3 hover:bg-slate-700">Services</a>
+            <a href="#portfolio" class="block px-6 py-3 hover:bg-slate-700">Portfolio</a>
+            <a href="#workshop" class="block px-6 py-3 hover:bg-slate-700">Workshop</a>
+            <a href="#contact" class="block px-6 py-3 bg-gold-500 text-center font-bold">Get Financing</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://image.qwenlm.ai/public_source/fd9c2094-9235-40ff-b7c6-e8792abfa5b4/19a3edafe-dc8f-4a1f-a58e-a4381d7bee71.png" alt="Modern Apartment Building" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-navy-900/80"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center md:text-left">
+            <div class="max-w-3xl">
+                <span class="text-gold-400 font-bold tracking-widest uppercase text-sm mb-4 block">Multifamily Investing Canada™</span>
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                    Secure Capital for Canada's <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-gold-600">Premier Multifamily Assets</span>
+                </h1>
+                <p class="text-slate-300 text-lg md:text-xl mb-8 max-w-2xl">
+                    Expert mortgage brokerage for apartment buildings, developers, and institutional investors. Backed by former CMHC underwriting expertise.
+                </p>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <a href="#contact" class="bg-gold-500 hover:bg-gold-600 text-white font-bold py-4 px-8 rounded text-center transition-transform transform hover:-translate-y-1 shadow-lg">
+                        Get Financing Options
+                    </a>
+                    <a href="#workshop" class="bg-transparent border-2 border-white hover:bg-white hover:text-navy-900 text-white font-bold py-4 px-8 rounded text-center transition-colors">
+                        Join the Workshop
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Authority Bar -->
+    <section class="bg-white py-8 border-b border-slate-200">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-slate-500 text-sm font-semibold uppercase tracking-wider mb-6">Trusted by investors and institutions across Canada</p>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Text placeholders for logos to ensure no broken images -->
+                <span class="text-xl font-serif font-bold text-slate-700">CMHC</span>
+                <span class="text-xl font-serif font-bold text-slate-700">FHLA</span>
+                <span class="text-xl font-serif font-bold text-slate-700">RBC Capital</span>
+                <span class="text-xl font-serif font-bold text-slate-700">BMO</span>
+                <span class="text-xl font-serif font-bold text-slate-700">TD Securities</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://image.qwenlm.ai/public_source/fd9c2094-9235-40ff-b7c6-e8792abfa5b4/17e9fcb04-4a99-4f04-8082-2103d2c53bfb.png" alt="Pierre-Paul Turgeon" class="rounded-lg shadow-2xl w-full object-cover h-[500px]">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-navy-900 mb-6">The Intersection of Underwriting Rigor and Investment Reality</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Pierre-Paul Turgeon isn't just a broker; he's an owner-operator. With a background as a <strong>CMHC multifamily underwriter</strong>, he knows exactly what lenders look for before you even apply.
+                    </p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        He combines institutional-grade analysis with the practical realities of owning and managing apartment buildings. This unique dual perspective ensures your financing applications are bulletproof.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border-l-4 border-gold-500 pl-4">
+                            <h4 class="font-bold text-navy-900 text-lg">Former CMHC Underwriter</h4>
+                            <p class="text-sm text-slate-500">Insider knowledge of approval criteria.</p>
+                        </div>
+                        <div class="border-l-4 border-gold-500 pl-4">
+                            <h4 class="font-bold text-navy-900 text-lg">Active Owner-Operator</h4>
+                            <p class="text-sm text-slate-500">Real-world investment experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Interactive Tabs) -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Comprehensive Financing Solutions</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Tailored capital structures for assets with 5+ units.</p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <button onclick="switchTab('conventional')" class="tab-btn active px-6 py-3 rounded-full font-semibold transition-all bg-navy-900 text-white shadow-md" data-target="conventional">Conventional</button>
+                <button onclick="switchTab('bridge')" class="tab-btn px-6 py-3 rounded-full font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-target="bridge">Bridge Financing</button>
+                <button onclick="switchTab('cmhc')" class="tab-btn px-6 py-3 rounded-full font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-target="cmhc">CMHC Insured</button>
+                <button onclick="switchTab('construction')" class="tab-btn px-6 py-3 rounded-full font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-target="construction">Construction</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="bg-slate-50 rounded-2xl p-8 md:p-12 shadow-inner border border-slate-200 max-w-5xl mx-auto">
+                
+                <div id="conventional" class="tab-content active">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-2/3">
+                            <h3 class="text-2xl font-bold text-navy-900 mb-4">Conventional Financing</h3>
+                            <p class="text-slate-600 mb-6">Ideal for stabilized assets with strong cash flow. We secure competitive rates from major Canadian banks and credit unions for long-term holds.</p>
+                            <ul class="space-y-2 mb-8">
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Competitive Market Rates</li>
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 5 to 10 Year Terms</li>
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Up to 75% LTV</li>
+                            </ul>
+                            <button onclick="openModal('contact')" class="text-gold-600 font-bold hover:text-gold-700 underline">Inquire about rates &rarr;</button>
+                        </div>
+                        <div class="md:w-1/3 bg-white p-6 rounded shadow-sm text-center">
+                            <p class="text-sm text-slate-500 uppercase tracking-wide">Best For</p>
+                            <p class="font-bold text-navy-900 text-lg mt-2">Stabilized Buildings</p>
+                            <p class="font-bold text-navy-900 text-lg">Strong DSCR</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="bridge" class="tab-content">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-2/3">
+                            <h3 class="text-2xl font-bold text-navy-900 mb-4">Bridge Financing</h3>
+                            <p class="text-slate-600 mb-6">Speed is capital. Our bridge solutions provide quick closings for acquisitions, refinances, or construction starts when conventional timing doesn't work.</p>
+                            <ul class="space-y-2 mb-8">
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Closings in 10-15 Days</li>
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Flexible Qualification</li>
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Interest-Only Options</li>
+                            </ul>
+                            <button onclick="openModal('contact')" class="text-gold-600 font-bold hover:text-gold-700 underline">Discuss Bridge Options &rarr;</button>
+                        </div>
+                        <div class="md:w-1/3 bg-white p-6 rounded shadow-sm text-center">
+                            <p class="text-sm text-slate-500 uppercase tracking-wide">Best For</p>
+                            <p class="font-bold text-navy-900 text-lg mt-2">Value-Add Deals</p>
+                            <p class="font-bold text-navy-900 text-lg">Quick Closings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cmhc" class="tab-content">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-2/3">
+                            <h3 class="text-2xl font-bold text-navy-900 mb-4">CMHC Insured Financing</h3>
+                            <p class="text-slate-600 mb-6">Maximize leverage with government-backed insurance. Perfect for maximizing cash-on-cash returns through higher LTV and longer amortizations.</p>
+                            <ul class="space-y-2 mb-8">
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Up to 85% LTV</li>
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Up to 50 Year Amortization</li>
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> MLI Select Benefits</li>
+                            </ul>
+                            <button onclick="openModal('contact')" class="text-gold-600 font-bold hover:text-gold-700 underline">Check Eligibility &rarr;</button>
+                        </div>
+                        <div class="md:w-1/3 bg-white p-6 rounded shadow-sm text-center">
+                            <p class="text-sm text-slate-500 uppercase tracking-wide">Best For</p>
+                            <p class="font-bold text-navy-900 text-lg mt-2">Max Leverage</p>
+                            <p class="font-bold text-navy-900 text-lg">New Construction</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="construction" class="tab-content">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-2/3">
+                            <h3 class="text-2xl font-bold text-navy-900 mb-4">Construction Financing</h3>
+                            <p class="text-slate-600 mb-6">Complex draw schedules managed by experts who understand building timelines. From ground-up builds to major renovations.</p>
+                            <ul class="space-y-2 mb-8">
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Interest Reserve Management</li>
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Builder Vetting Support</li>
+                                <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Take-out Financing Pre-approval</li>
+                            </ul>
+                            <button onclick="openModal('contact')" class="text-gold-600 font-bold hover:text-gold-700 underline">Start Project &rarr;</button>
+                        </div>
+                        <div class="md:w-1/3 bg-white p-6 rounded shadow-sm text-center">
+                            <p class="text-sm text-slate-500 uppercase tracking-wide">Best For</p>
+                            <p class="font-bold text-navy-900 text-lg mt-2">Developers</p>
+                            <p class="font-bold text-navy-900 text-lg">Major Renovations</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-navy-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">Featured Portfolio</h2>
+                    <p class="text-slate-400">Recent transactions and asset management.</p>
+                </div>
+                <a href="#" class="hidden md:block text-gold-400 hover:text-gold-300 font-semibold">View All Deals &rarr;</a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property 1 -->
+                <div class="bg-slate-800 rounded-lg overflow-hidden shadow-lg group hover:shadow-2xl transition-all">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/fd9c2094-9235-40ff-b7c6-e8792abfa5b4/19a3edafe-dc8f-4a1f-a58e-a4381d7bee71.png" alt="Oakwood Heights" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">The Oakwood Heights</h3>
+                            <span class="bg-gold-500 text-xs font-bold px-2 py-1 rounded text-white">SOLD</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4">Ottawa, ON • 24 Units</p>
+                        <p class="text-slate-300 text-sm mb-4">Acquired 2023. Refinanced via CMHC Insured Mortgage to pull out equity for next acquisition.</p>
+                        <div class="border-t border-slate-700 pt-4 flex justify-between text-xs font-mono text-slate-400">
+                            <span>LTV: 75%</span>
+                            <span>Cap Rate: 5.2%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="bg-slate-800 rounded-lg overflow-hidden shadow-lg group hover:shadow-2xl transition-all">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://image.qwenlm.ai/public_source/fd9c2094-9235-40ff-b7c6-e8792abfa5b4/1dd7c7f04-087f-46ba-9a00-b362326b7ada.png" alt="Metro View" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">Metro View Complex</h3>
+                            <span class="bg-navy-700 text-xs font-bold px-2 py-1 rounded text-white">MANAGED</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4">Toronto, ON • 56 Units</p>
+                        <p class="text-slate-300 text-sm mb-4">Bridge financing for renovation, successfully converted to conventional bank financing upon stabilization.</p>
+                        <div class="border-t border-slate-700 pt-4 flex justify-between text-xs font-mono text-slate-400">
+                            <span>LTV: 65%</span>
+                            <span>Value Add: +15%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="bg-slate-800 rounded-lg overflow-hidden shadow-lg group hover:shadow-2xl transition-all">
+                    <div class="h-48 overflow-hidden bg-slate-700 flex items-center justify-center">
+                         <span class="text-slate-500 font-serif italic">Coming Soon</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold">West End Gardens</h3>
+                            <span class="bg-slate-600 text-xs font-bold px-2 py-1 rounded text-white">IN ESCROW</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4">Calgary, AB • 12 Units</p>
+                        <p class="text-slate-300 text-sm mb-4">Off-market deal. Structuring conventional financing with vendor take-back component.</p>
+                        <div class="border-t border-slate-700 pt-4 flex justify-between text-xs font-mono text-slate-400">
+                            <span>Est. Close: Q3</span>
+                            <span>ROI: 18%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                <a href="#" class="text-gold-400 hover:text-gold-300 font-semibold">View All Deals &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshop Section -->
+    <section id="workshop" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                <div class="md:w-1/2 relative">
+                    <img src="https://image.qwenlm.ai/public_source/fd9c2094-9235-40ff-b7c6-e8792abfa5b4/1ced10029-bade-4e43-ab74-fd7ac6fe6957.png" alt="Workshop" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-navy-900/60 flex items-center justify-center">
+                        <div class="text-center text-white p-6">
+                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm cursor-pointer hover:bg-gold-500 transition-colors">
+                                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path></svg>
+                            </div>
+                            <p class="font-bold">Watch Preview</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                    <span class="text-gold-600 font-bold uppercase tracking-widest text-sm mb-2">Live Virtual Workshop</span>
+                    <h2 class="text-3xl font-bold text-navy-900 mb-4">Canadian Multifamily Investing Blueprint™</h2>
+                    <p class="text-slate-600 mb-6">Stop guessing. Start investing. A live masterclass on acquiring your first 5+ unit building.</p>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Market Analysis & Deal Sourcing</li>
+                        <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Financing Deep Dive (CMHC & Conventional)</li>
+                        <li class="flex items-center text-slate-700"><svg class="w-5 h-5 text-gold-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Property Management Systems</li>
+                    </ul>
+
+                    <div class="flex items-center justify-between border-t border-slate-100 pt-6">
+                        <div>
+                            <p class="text-sm text-slate-500">Next Session</p>
+                            <p class="font-bold text-navy-900">June 15, 2026 @ 1:00 PM EST</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-slate-500">Investment</p>
+                            <p class="text-2xl font-bold text-gold-600">$497 <span class="text-sm text-slate-400 font-normal">CAD</span></p>
+                        </div>
+                    </div>
+                    <button onclick="openModal('workshop')" class="w-full mt-6 bg-navy-900 hover:bg-navy-800 text-white font-bold py-4 rounded transition-colors">
+                        Reserve Your Seat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-navy-900 mb-12">Investor Stories</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-slate-50 p-8 rounded-lg border border-slate-100 relative">
+                    <svg class="w-10 h-10 text-gold-200 absolute top-4 left-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z"></path></svg>
+                    <p class="text-slate-600 italic mb-6 relative z-10 pt-4">"Pierre-Paul secured us a CMHC loan when two other brokers said it was impossible. His underwriting background saved us months of delays and potentially thousands in rate hold fees."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-navy-900 rounded-full flex items-center justify-center text-white font-bold">MD</div>
+                        <div>
+                            <p class="font-bold text-navy-900">Marc D.</p>
+                            <p class="text-xs text-slate-500">Montreal, 12 Units</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-lg border border-slate-100 relative">
+                    <svg class="w-10 h-10 text-gold-200 absolute top-4 left-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H15.017C14.4647 8 14.017 8.44772 14.017 9V11C14.017 11.5523 13.5693 12 13.017 12H12.017V5H22.017V15C22.017 18.3137 19.3307 21 16.017 21H14.017ZM5.0166 21L5.0166 18C5.0166 16.8954 5.91203 16 7.0166 16H10.0166C10.5689 16 11.0166 15.5523 11.0166 15V9C11.0166 8.44772 10.5689 8 10.0166 8H6.0166C5.46432 8 5.0166 8.44772 5.0166 9V11C5.0166 11.5523 4.56889 12 4.0166 12H3.0166V5H13.0166V15C13.0166 18.3137 10.3303 21 7.0166 21H5.0166Z"></path></svg>
+                    <p class="text-slate-600 italic mb-6 relative z-10 pt-4">"The workshop was worth 10x the price. We closed on our first 8-plex in Calgary 3 months after attending. The financing module alone paid for itself."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-navy-900 rounded-full flex items-center justify-center text-white font-bold">SJ</div>
+                        <div>
+                            <p class="font-bold text-navy-900">Sarah & James L.</p>
+                            <p class="text-xs text-slate-500">Calgary, 8 Units</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-navy-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">Let's Discuss Your Deal</h2>
+                    <p class="text-slate-400 mb-8">Ready to secure financing or have questions about the workshop? Fill out the form or book a direct consultation.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-slate-800 rounded flex items-center justify-center text-gold-500">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Email</h4>
+                                <p class="text-slate-400">info@multifamilyinvestingcanada.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-slate-800 rounded flex items-center justify-center text-gold-500">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Office Hours</h4>
+                                <p class="text-slate-400">Mon - Fri: 9:00 AM - 5:00 PM EST</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-8 border-t border-slate-800">
+                        <p class="text-sm text-slate-500 mb-4">Or book directly:</p>
+                        <button class="bg-white text-navy-900 font-bold py-3 px-6 rounded hover:bg-slate-200 transition-colors">
+                            Open Calendly Booking
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white text-slate-800 p-8 rounded-lg shadow-lg">
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-2">First Name</label>
+                                <input type="text" required class="w-full bg-slate-50 border border-slate-300 rounded px-4 py-2 focus:outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Last Name</label>
+                                <input type="text" required class="w-full bg-slate-50 border border-slate-300 rounded px-4 py-2 focus:outline-none focus:border-gold-500">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2">Email Address</label>
+                            <input type="email" required class="w-full bg-slate-50 border border-slate-300 rounded px-4 py-2 focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2">Inquiry Type</label>
+                            <select class="w-full bg-slate-50 border border-slate-300 rounded px-4 py-2 focus:outline-none focus:border-gold-500">
+                                <option>Mortgage Financing</option>
+                                <option>Workshop Registration</option>
+                                <option>Speaking Engagement</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold mb-2">Message</label>
+                            <textarea rows="4" class="w-full bg-slate-50 border border-slate-300 rounded px-4 py-2 focus:outline-none focus:border-gold-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-white font-bold py-3 rounded transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 border-t border-slate-800 text-slate-400 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-white font-bold text-xl mb-4">MATTERHORN REAL ESTATE</h3>
+                    <p class="text-sm max-w-sm">Leading Canadian multifamily mortgage advisory and investment education. Helping investors build wealth through apartment buildings.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-gold-400">About Pierre-Paul</a></li>
+                        <li><a href="#services" class="hover:text-gold-400">Services</a></li>
+                        <li><a href="#workshop" class="hover:text-gold-400">Workshop</a></li>
+                        <li><a href="#contact" class="hover:text-gold-400">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gold-400">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-gold-400">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-gold-400">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-xs">
+                <p>&copy; 2026 Matterhorn Real Estate Investments, Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-md mx-4 overflow-hidden transform transition-all scale-100">
+            <div class="bg-navy-900 p-4 flex justify-between items-center">
+                <h3 class="text-white font-bold">Request Consultation</h3>
+                <button onclick="closeModal('contact')" class="text-slate-400 hover:text-white">&times;</button>
+            </div>
+            <div class="p-6">
+                <p class="text-slate-600 mb-4 text-sm">Fill out the details below and our team will contact you within 24 hours.</p>
+                <form onsubmit="handleFormSubmit(event); closeModal('contact');">
+                    <input type="text" placeholder="Name" class="w-full mb-3 p-2 border rounded" required>
+                    <input type="email" placeholder="Email" class="w-full mb-3 p-2 border rounded" required>
+                    <input type="tel" placeholder="Phone" class="w-full mb-3 p-2 border rounded">
+                    <button type="submit" class="w-full bg-gold-500 text-white font-bold py-2 rounded hover:bg-gold-600">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workshop Modal -->
+    <div id="workshop-modal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
+            <div class="bg-gold-500 p-4 flex justify-between items-center">
+                <h3 class="text-white font-bold">Workshop Registration</h3>
+                <button onclick="closeModal('workshop')" class="text-white/80 hover:text-white">&times;</button>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center gap-4 mb-6 bg-slate-50 p-4 rounded">
+                    <img src="https://image.qwenlm.ai/public_source/fd9c2094-9235-40ff-b7c6-e8792abfa5b4/1ced10029-bade-4e43-ab74-fd7ac6fe6957.png" class="w-16 h-16 object-cover rounded" alt="Workshop">
+                    <div>
+                        <p class="font-bold text-navy-900">Canadian Multifamily Blueprint</p>
+                        <p class="text-sm text-slate-500">June 15, 2026 • $497 CAD</p>
+                    </div>
+                </div>
+                <form onsubmit="handleFormSubmit(event); closeModal('workshop');">
+                    <div class="grid grid-cols-2 gap-3 mb-3">
+                        <input type="text" placeholder="First Name" class="p-2 border rounded" required>
+                        <input type="text" placeholder="Last Name" class="p-2 border rounded" required>
+                    </div>
+                    <input type="email" placeholder="Email Address" class="w-full mb-3 p-2 border rounded" required>
+                    <div class="mb-4">
+                        <label class="flex items-center gap-2 text-sm text-slate-600">
+                            <input type="checkbox" required class="rounded text-gold-500">
+                            I agree to the terms and privacy policy.
+                        </label>
+                    </div>
+                    <button type="submit" class="w-full bg-navy-900 text-white font-bold py-3 rounded hover:bg-navy-800">Proceed to Payment (Stripe)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-navy-900 text-white px-6 py-4 rounded shadow-lg transform translate-y-20 transition-transform duration-300 flex items-center gap-3 z-50">
+        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <div>
+            <h4 class="font-bold text-sm">Success</h4>
+            <p class="text-xs text-slate-300">Your request has been sent.</p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // Show target content
+            document.getElementById(tabId).classList.add('active');
+
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'shadow-md');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+                
+                if(btn.dataset.target === tabId) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-600');
+                    btn.classList.add('bg-navy-900', 'text-white', 'shadow-md');
+                }
+            });
+        }
+
+        // Modal Logic
+        function openModal(type) {
+            const modal = document.getElementById(type + '-modal');
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById(type + '-modal');
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // Match transition duration
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                setTimeout(() => {
+                    event.target.classList.add('hidden');
+                }, 300);
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Form Submission Simulation
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            
+            // Show toast
+            toast.classList.remove('translate-y-20');
+            
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-20');
+            }, 3000);
+
+            // Reset form
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
+
